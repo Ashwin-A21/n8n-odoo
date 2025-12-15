@@ -1,0 +1,50 @@
+<odoo>
+  <record id="action_whatsapp_message" model="ir.actions.act_window">
+    <field name="name">WhatsApp Messages</field>
+    <field name="res_model">whatsapp.message</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="menu_whatsapp_messages" name="Messages" parent="menu_whatsapp_root" action="action_whatsapp_message"/>
+
+  <record id="view_whatsapp_message_tree" model="ir.ui.view">
+    <field name="name">whatsapp.message.tree</field>
+    <field name="model">whatsapp.message</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="create_date"/>
+        <field name="customer_id"/>
+        <field name="customer_phone"/>
+        <field name="template_id"/>
+        <field name="state"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_whatsapp_message_form" model="ir.ui.view">
+    <field name="name">whatsapp.message.form</field>
+    <field name="model">whatsapp.message</field>
+    <field name="arch" type="xml">
+      <form string="WhatsApp Message">
+        <header>
+          <!-- Odoo 17: Use 'invisible' attribute instead of 'attrs' -->
+          <button name="action_send_whatsapp" type="object" string="Send" class="btn-primary"/>
+          <button name="action_fetch_updates" string="Fetch Updates" type="object" class="btn-primary" icon="fa-refresh" invisible="state in ['done','failed']"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,sent,delivered,failed,replied,received,done"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="unique_ref" readonly="1" class="oe_inline"/>
+
+            <field name="customer_id" readonly="1"/>
+            <field name="customer_phone" readonly="1"/>
+            <field name="template_id" readonly="1"/>
+            <field name="message_text" readonly="1"/>
+            <field name="attachment_id" readonly="1"/>
+            <field name="response_message" readonly="1"/>
+            <field name="response_date" readonly="1"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

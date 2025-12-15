@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_whatsapp_message,access_whatsapp_message,model_whatsapp_message,,1,1,1,1
+access_whatsapp_template,access_whatsapp_template,model_whatsapp_template,,1,1,1,1
+access_whatsapp_config,access_whatsapp_config,model_whatsapp_config,,1,1,1,1
+access_whatsapp_wizard,access_whatsapp_wizard,model_whatsapp_send_wizard,,1,1,1,1

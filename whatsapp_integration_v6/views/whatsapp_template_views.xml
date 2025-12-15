@@ -1,0 +1,53 @@
+<odoo>
+    <!-- List View -->
+    <record id="view_whatsapp_template_tree" model="ir.ui.view">
+        <field name="name">whatsapp.template.tree</field>
+        <field name="model">whatsapp.template</field>
+        <field name="arch" type="xml">
+            <tree string="WhatsApp Templates">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="subject"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_whatsapp_template_form" model="ir.ui.view">
+        <field name="name">whatsapp.template.form</field>
+        <field name="model">whatsapp.template</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Template">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="model_id"/>
+                        <field name="subject"/>
+                        
+                    </group>
+                    <notebook>
+                        <page string="Content">
+                            <field name="body_html" widget="html" placeholder="Type your WhatsApp message here..."/>
+                        </page>
+                        <page string="WhatsApp Configuration">
+                            <group>
+                                <field name="from_number"/>
+                                <field name="to_number"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action & Menu -->
+    <record id="action_whatsapp_template" model="ir.actions.act_window">
+        <field name="name">WhatsApp Templates</field>
+        <field name="res_model">whatsapp.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_whatsapp_root" name="WhatsApp" sequence="95" parent="base.menu_custom"/>
+    <menuitem id="menu_whatsapp_templates" name="Templates" parent="menu_whatsapp_root" action="action_whatsapp_template"/>
+</odoo>

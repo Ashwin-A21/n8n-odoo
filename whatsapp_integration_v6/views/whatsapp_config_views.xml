@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root WhatsApp menu -->
+    <menuitem 
+        id="menu_whatsapp_root" 
+        name="WhatsApp" 
+        parent="base.menu_config" 
+        sequence="10"
+    />
+
+    <!-- Action for WhatsApp Configuration -->
+    <record id="action_whatsapp_config" model="ir.actions.act_window">
+        <field name="name">WhatsApp Configuration</field>
+        <field name="res_model">whatsapp.config</field>
+        <field name="view_mode">form,tree</field>
+    </record>
+
+    <!-- Configuration Menu Item -->
+    <menuitem 
+        id="menu_whatsapp_settings" 
+        name="Configuration" 
+        parent="menu_whatsapp_root" 
+        action="action_whatsapp_config" 
+        sequence="20"
+    />
+
+    <!-- Configuration Form View -->
+    <record id="view_whatsapp_config_form" model="ir.ui.view">
+        <field name="name">whatsapp.config.form</field>
+        <field name="model">whatsapp.config</field>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Configuration">
+               
+                <group>
+                    <field name="api_url"/>
+                    <field name="api_key"/>
+                    <field name="default_number_code"/>
+                </group>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,734 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "send-whatsapp",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        180,
+        -180
+      ],
+      "id": "2d40038c-0283-44d1-be74-b2206ade6e0d",
+      "name": "Webhook1",
+      "webhookId": "90a8b583-e64b-49fc-85dc-6a66f09c5c39"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5918525f-955f-46f1-8750-3f3165b303af",
+              "name": "phone",
+              "value": "={{ ($json.body.phone || \"\").replace(/ /g, \"\").replace(/\\+/g, \"\") }}",
+              "type": "string"
+            },
+            {
+              "id": "390388af-1855-4353-89a5-729efc66c1bc",
+              "name": "message",
+              "value": "={{ $json.body.message_text }}",
+              "type": "string"
+            },
+            {
+              "id": "3708aee0-80d7-4ee2-852f-debeec954d85",
+              "name": "unique_ref",
+              "value": "={{ $json.body.unique_ref }}",
+              "type": "string"
+            },
+            {
+              "id": "fcd14441-448c-4990-a38a-6516b7389580",
+              "name": "odoo_message_id",
+              "value": "={{ $json.body.odoo_message_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1ba5afe7-7cbf-4868-8460-654c463f1f3a",
+              "name": "related_type",
+              "value": "={{ $json.body.related_type }}",
+              "type": "string"
+            },
+            {
+              "id": "0b331053-9135-4157-b47f-cda8266554f6",
+              "name": "quote_id",
+              "value": "={{ $json.body.quote_id }}",
+              "type": "string"
+            },
+            {
+              "id": "75328447-c01f-4e3c-8a4e-ffc7eef1a085",
+              "name": "invoice_id",
+              "value": "={{ $json.body.invoice_id }}",
+              "type": "string"
+            },
+            {
+              "id": "2f9ec081-32d7-47ff-981f-5629b5feb788",
+              "name": "timestamp",
+              "value": "={{ $json.body.timestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        -180
+      ],
+      "id": "b7d55bca-fc0e-4287-b3cd-3db0e71f3e67",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.messages && $json.messages[0] && $json.messages[0].id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    },
+                    "id": "5b3e0c38-1c18-4b9c-9b5c-41dc5834c511"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ef1dbf8d-f3a4-4924-818a-b34f3697ce76",
+                    "leftValue": "{{ $json.error }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        140
+      ],
+      "id": "86de7f7f-72a5-48a4-86e6-5b241ee38332",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/651918257998272/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer EAASFTgvqJNABQAnDJUqB8aliXWbqLWiVqxK5tOQbT3wMT8OMtmq2znXPAiiu3hPQDT1IifiIpZAslA71lZBqKrLit4cTzRK53iYYaoMa8EIkc1q3ESxqZBd1asV8lkZBxdQgQGSQLZCSX8jBT4TxmjnpJq2eL3apmfxiDOjduEabZCM7ga1NFTEUTn284mr2AnXwZDZD"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": {{JSON.stringify($json.phone)}},\n  \"text\": {\n    \"body\": {{JSON.stringify($json.message)}}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        -180
+      ],
+      "id": "0b398187-da20-49c2-bc27-23d72ab8fa9a",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "whatsapp.message",
+        "operation": "update",
+        "customResourceId": "={{ $('Edit Fields1').item.json.odoo_message_id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "state",
+              "fieldValue": "delivered"
+            },
+            {
+              "fieldName": "sent_message_id",
+              "fieldValue": "={{ $json.messages[0].id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        500,
+        60
+      ],
+      "id": "2babf4b3-1e3d-424e-ae14-4f9abee23daa",
+      "name": "Odoo",
+      "credentials": {
+        "odooApi": {
+          "id": "ZLbkRjNXrTuvOJ0O",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "whatsapp.message",
+        "operation": "update",
+        "customResourceId": "={{ $('Edit Fields1').item.json.odoo_message_id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "state",
+              "fieldValue": "failed"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        500,
+        220
+      ],
+      "id": "8aa61f9f-4d57-462a-89fd-ab2d1c5966bc",
+      "name": "Odoo1",
+      "credentials": {
+        "odooApi": {
+          "id": "ZLbkRjNXrTuvOJ0O",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "26c15097-2dd4-4871-b59f-6f566fce741c",
+              "name": "phone",
+              "value": "={{ $json.body.entry[0].changes[0].value.contacts[0].wa_id }}",
+              "type": "string"
+            },
+            {
+              "id": "1a55cb91-bd16-469d-ae3f-93473b656312",
+              "name": "message",
+              "value": "={{ $json.body.entry[0].changes[0].value.messages[0].text.body }}",
+              "type": "string"
+            },
+            {
+              "id": "be8ae411-e854-468e-8702-726b7d0d0384",
+              "name": "wamid",
+              "value": "={{ $json.body.entry[0].changes[0].value.messages[0].id }}",
+              "type": "string"
+            },
+            {
+              "id": "79b442dc-5243-440a-9b21-f05f0849727e",
+              "name": "timestamp",
+              "value": "={{ $json.body.entry[0].changes[0].value.messages[0].timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "context_id_generated_fix",
+              "name": "context_id",
+              "value": "={{ ($json.body.entry[0].changes[0].value.messages[0].context || {}).id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        -520
+      ],
+      "id": "22ef4dc3-47eb-4936-bfd8-1d9d84d0e298",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "incoming-whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        -600
+      ],
+      "id": "bd03d3da-312c-4d5b-89bc-69b178b9e948",
+      "name": "Webhook2",
+      "webhookId": "90a8b583-e64b-49fc-85dc-6a66f09c5c39"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1380,
+        -540
+      ],
+      "id": "d5f55b14-7540-4304-a3db-ebcdeb9468c4",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "whatsapp.message",
+        "operation": "getAll",
+        "limit": 1,
+        "options": {},
+        "filterRequest": {
+          "filter": [
+            {
+              "fieldName": "sent_message_id",
+              "value": "={{ $json.context_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        840,
+        -520
+      ],
+      "id": "7a51c2c3-1e44-403b-9a53-7bfe82c6f23e",
+      "name": "Odoo2",
+      "credentials": {
+        "odooApi": {
+          "id": "ZLbkRjNXrTuvOJ0O",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "whatsapp.message",
+        "operation": "update",
+        "customResourceId": "={{ $item(0).$node[\"Odoo2\"].json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "state",
+              "fieldValue": "replied"
+            },
+            {
+              "fieldName": "response_message",
+              "fieldValue": "={{ $('Edit Fields').item.json.message }}"
+            },
+            {
+              "fieldName": "reply_message_id",
+              "fieldValue": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1060,
+        -620
+      ],
+      "id": "53aa1add-2838-40b4-b9f7-0fa6dabc9a56",
+      "name": "Odoo3",
+      "credentials": {
+        "odooApi": {
+          "id": "ZLbkRjNXrTuvOJ0O",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "1c7a4b8d-2a3b-4c5d-8e9f-1a2b3c4d5e6f",
+                    "leftValue": "={{ $json.context_id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEmpty",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        640,
+        -520
+      ],
+      "id": "9fb327ff-28d2-4d79-a659-eefa125ed068",
+      "name": "Check Context"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "whatsapp.message",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "direction",
+              "fieldValue": "in"
+            },
+            {
+              "fieldName": "customer_phone",
+              "fieldValue": "={{ $('Edit Fields').item.json.phone }}"
+            },
+            {
+              "fieldName": "message_text",
+              "fieldValue": "={{ $('Edit Fields').item.json.message }}"
+            },
+            {
+              "fieldName": "state",
+              "fieldValue": "received"
+            },
+            {
+              "fieldName": "message_id",
+              "fieldValue": "={{ $('Edit Fields').item.json.wamid }}"
+            },
+            {
+              "fieldName": "response_date",
+              "fieldValue": "={{ $('Edit Fields').item.json.timestamp }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        900,
+        -300
+      ],
+      "id": "e0c732f7-899f-4fc7-9f0b-c27462323751",
+      "name": "Odoo Create Incoming",
+      "credentials": {
+        "odooApi": {
+          "id": "ZLbkRjNXrTuvOJ0O",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fetch-whatsapp-status",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        920,
+        -40
+      ],
+      "id": "02884add-5f87-4f7e-846d-d19ea21db0c8",
+      "name": "Webhook Fetch",
+      "webhookId": "5ac58c83-54ad-4868-aac9-05017b896566"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "whatsapp.message",
+        "operation": "getAll",
+        "limit": 1,
+        "options": {},
+        "filterRequest": {
+          "filter": [
+            {
+              "fieldName": "unique_ref",
+              "value": "={{ $json.body.unique_ref }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1140,
+        -40
+      ],
+      "id": "73d1a037-1b90-43cf-9713-9bcb1b15c7b1",
+      "name": "Get WAMID",
+      "credentials": {
+        "odooApi": {
+          "id": "ZLbkRjNXrTuvOJ0O",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v18.0/{{ $json.sent_message_id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer EAASFTgvqJNABQAnDJUqB8aliXWbqLWiVqxK5tOQbT3wMT8OMtmq2znXPAiiu3hPQDT1IifiIpZAslA71lZBqKrLit4cTzRK53iYYaoMa8EIkc1q3ESxqZBd1asV8lkZBxdQgQGSQLZCSX8jBT4TxmjnpJq2eL3apmfxiDOjduEabZCM7ga1NFTEUTn284mr2AnXwZDZD"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1360,
+        -40
+      ],
+      "id": "4984ea6a-3654-4e81-acf9-a6cbc4ef4906",
+      "name": "Facebook Check",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"{{ $json.status }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1580,
+        -40
+      ],
+      "id": "e3ad1c08-ca3b-4553-acd9-2947207b14a9",
+      "name": "Respond Status"
+    }
+  ],
+  "connections": {
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Odoo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Odoo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Check Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odoo2": {
+      "main": [
+        [
+          {
+            "node": "Odoo3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odoo3": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Context": {
+      "main": [
+        [
+          {
+            "node": "Odoo2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Odoo Create Incoming",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Odoo Create Incoming": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Fetch": {
+      "main": [
+        [
+          {
+            "node": "Get WAMID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get WAMID": {
+      "main": [
+        [
+          {
+            "node": "Facebook Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook Check": {
+      "main": [
+        [
+          {
+            "node": "Respond Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "31fa31938c534fecd8f19c079262a3fd7740898fa1ee3563847f164548c52a42"
+  }
+}

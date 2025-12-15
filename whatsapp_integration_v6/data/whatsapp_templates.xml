@@ -1,0 +1,25 @@
+<odoo>
+  <record id="whatsapp_sale_template" model="whatsapp.template">
+    <field name="name">WhatsApp Sale Template</field>
+    <field name="model_id" ref="sale.model_sale_order"/>
+    <field name="subject">Quotation Notification</field>
+    <field name="body_html"><![CDATA[
+      Hello ${object.partner_id.name},<br/><br/>
+      Here is your quotation <b>${object.name}</b>.<br/>
+      Please find the attached PDF.<br/><br/>
+      Regards,<br/>${user.name}
+    ]]></field>
+  </record>
+
+  <record id="whatsapp_invoice_template" model="whatsapp.template">
+    <field name="name">WhatsApp Invoice Template</field>
+    <field name="model_id" ref="account.model_account_move"/>
+    <field name="subject">Invoice Notification</field>
+    <field name="body_html"><![CDATA[
+      Hello ${object.partner_id.name},<br/><br/>
+      Your invoice <b>${object.name}</b> is attached.<br/>
+      Please review and confirm payment.<br/><br/>
+      Thanks,<br/>${user.name}
+    ]]></field>
+  </record>
+</odoo>
